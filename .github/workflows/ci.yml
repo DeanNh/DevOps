@@ -137,5 +137,5 @@ jobs:
       - name: Promosikan image ke staging tanpa build ulang
         run: |
           SUMBER="$REPO:sha-${GITHUB_SHA::7}"
-          docker buildx imagetools create -t "$REPO:staging" "$SUMBER"
+          docker buildx imagetools create --prefer-index=false -t "$REPO:staging" "$SUMBER"
           docker buildx imagetools inspect "$REPO:staging"
